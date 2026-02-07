@@ -1,0 +1,1274 @@
+
+/* Сброс и базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #161619;
+}
+
+
+
+/* Статус бар — черный фон, темный текст/иконки */
+.status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background: rgba(22, 21, 21, 0.9); /* почти черный, слегка прозрачный */
+    backdrop-filter: blur(20px);    /* размытие подложки */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;                 /* белый текст и иконки на темном фоне */
+    z-index: 1000;
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.1); /* светлая граница */
+}
+
+.status-icons {
+    display: flex;
+    gap: 5px;
+}
+
+
+
+
+
+
+/* Основной контейнер приложения */
+.app-container {
+    width: 100%;
+    max-width: 375px;
+    background: #ffffff;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(91, 10, 10, 0.05);
+    position: relative;
+    margin-top: 44px;
+    min-height: calc(100vh - 64px);
+}
+
+/* Шапка экрана */
+.screen-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.back-button {
+    font-size: 24px;
+    color: #007aff;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.back-button:hover {
+    background: rgba(3, 3, 3, 0.1);
+}
+
+.screen-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: -0.5px;
+    text-align: center;
+    flex: 1;
+}
+
+.header-placeholder {
+    width: 30px;
+}
+
+/* Основной контент */
+.main-content.recurring {
+    padding: 0 25px 120px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%);
+    min-height: calc(100vh - 140px);
+}
+
+/* Карточка статистики подписок */
+.subscription-summary {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 25px;
+    margin: 20px 0;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.05),
+        0 1px 3px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    text-align: center;
+}
+
+.summary-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.summary-subtitle {
+    font-size: 17px;
+    color: #666666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.subscription-count {
+    font-weight: 500;
+    color: #8a68fa;
+}
+
+.divider {
+    opacity: 0.5;
+}
+
+.subscription-cost {
+    font-weight: 600;
+    color: #1d1d1f;
+    background: linear-gradient(135deg, #8a68fa 0%, #6e8cfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(138, 104, 250, 0.1);
+}
+
+/* Карточка пустого состояния */
+.empty-state-card {
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+    border-radius: 24px;
+    padding: 50px 30px;
+    margin: 25px 0;
+    text-align: center;
+    border: 2px dashed rgba(110, 140, 250, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.empty-state-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 1%, transparent 1%);
+    background-size: 20px 20px;
+    opacity: 0.3;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-50px, -50px) rotate(360deg); }
+}
+
+.empty-state-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.empty-state-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #3a3a3c;
+    margin-bottom: 30px;
+    letter-spacing: 0.3px;
+}
+
+/* Основная кнопка добавления */
+.primary-add-button {
+    background: linear-gradient(135deg, #8a68fa 0%, #6e8cfa 100%);
+    border: none;
+    border-radius: 18px;
+    padding: 22px 30px;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    box-shadow: 
+        0 15px 35px rgba(138, 104, 250, 0.4),
+        0 5px 15px rgba(138, 104, 250, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-add-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.primary-add-button:hover::before {
+    left: 100%;
+}
+
+.primary-add-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 20px 40px rgba(138, 104, 250, 0.5),
+        0 8px 20px rgba(138, 104, 250, 0.4);
+}
+
+.primary-add-button:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 10px 25px rgba(138, 104, 250, 0.3),
+        0 3px 10px rgba(138, 104, 250, 0.2);
+}
+
+.button-icon {
+    font-size: 24px;
+    font-weight: 800;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.button-text {
+    letter-spacing: 0.5px;
+}
+
+/* Раздел "СЧЕТА И УСЛУГИ" */
+.accounts-section {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    margin: 30px 0;
+    box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.07),
+        0 3px 10px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.accounts-section::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    right: 20px;
+    height: 20px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, transparent 100%);
+    border-radius: 10px;
+    filter: blur(10px);
+    opacity: 0.5;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1d1d1f;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 25%;
+    right: 25%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8a68fa, transparent);
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    font-size: 15px;
+    color: #666666;
+    line-height: 1.4;
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+/* Вторичная кнопка добавления */
+.add-card {
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+    border-radius: 20px;
+    padding: 25px;
+    border: 2px solid rgba(110, 140, 250, 0.2);
+    transition: all 0.3s ease;
+}
+
+.add-card:hover {
+    border-color: rgba(110, 140, 250, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(110, 140, 250, 0.1);
+}
+
+.secondary-add-button {
+    background: white;
+    border: 2px solid #8a68fa;
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #8a68fa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.secondary-add-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(138, 104, 250, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.secondary-add-button:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+.secondary-add-button:hover {
+    background: #f8f9ff;
+    color: #6e8cfa;
+    border-color: #6e8cfa;
+    box-shadow: 0 8px 20px rgba(110, 140, 250, 0.2);
+}
+
+.secondary-add-button:active {
+    transform: scale(0.98);
+}
+
+/* Пространство для скролла */
+.scroll-space {
+    height: 100px;
+    opacity: 0;
+}
+
+/* Нижняя навигация */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 375px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 20px;
+    z-index: 100;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.05);
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.nav-item.active {
+    opacity: 1;
+    background: linear-gradient(135deg, #8a68fa 0%, #6e8cfa 100%);
+    box-shadow: 0 8px 20px rgba(138, 104, 250, 0.3);
+}
+
+.nav-item:not(.active):hover {
+    opacity: 0.9;
+    background: rgba(138, 104, 250, 0.1);
+}
+
+.nav-icon {
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active .nav-icon {
+    color: white;
+    transform: scale(1.1);
+}
+
+.nav-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #3a3a3c;
+    letter-spacing: 0.3px;
+}
+
+.nav-item.active .nav-label {
+    color: white;
+    font-weight: 700;
+}
+
+/* Анимации появления */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subscription-summary {
+    animation: slideUp 0.4s ease-out 0.1s both;
+}
+
+.empty-state-card {
+    animation: slideUp 0.4s ease-out 0.2s both;
+}
+
+.accounts-section {
+    animation: slideUp 0.4s ease-out 0.3s both;
+}
+
+/* Адаптивность */
+@media (max-width: 375px) {
+    .app-container {
+        border-radius: 25px;
+    }
+    
+    .screen-title {
+        font-size: 26px;
+    }
+    
+    .summary-title {
+        font-size: 28px;
+    }
+    
+    .primary-add-button {
+        padding: 20px 25px;
+        font-size: 17px;
+    }
+    
+    .nav-label {
+        font-size: 11px;
+    }
+}
+
+/* Темная тема (если потребуется) */
+@media (prefers-color-scheme: dark) {
+    body {
+
+        background: #8a68fa;
+        color: #060505;
+    }
+    
+    .app-container {
+        background: #1c1c1e;
+        box-shadow: 
+            0 20px 60px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    
+    .screen-header {
+        background: linear-gradient(135deg, #2c2c2e 0%, #1c1c1e 100%);
+        border-bottom-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .screen-title {
+        color: #ffffff;
+    }
+    
+    .subscription-summary,
+    .accounts-section {
+        background: #2c2c2e;
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .summary-title,
+    .empty-state-title,
+    .section-title {
+        color: #ffffff;
+    }
+    
+    .summary-subtitle {
+        color: #8e8e93;
+    }
+    
+    .empty-state-card {
+        background: linear-gradient(135deg, #2c2c2e 0%, #3a3a3c 100%);
+        border-color: rgba(110, 140, 250, 0.2);
+    }
+    
+    .add-card {
+        background: linear-gradient(135deg, #2c2c2e 0%, #3a3a3c 100%);
+        border-color: rgba(110, 140, 250, 0.3);
+    }
+    
+    .secondary-add-button {
+        background: #3a3a3c;
+        color: #8a68fa;
+        border-color: #8a68fa;
+    }
+    
+    .secondary-add-button:hover {
+        background: #2c2c2e;
+    }
+    
+    .bottom-nav {
+        background: rgba(28, 28, 30, 0.98);
+        border-top-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-label {
+        color: #8e8e93;
+    }
+}
+
+
+
+
+
+
+
+
+/* Модальное окно */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-container {
+    background: white;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 25px 25px 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1d1d1f;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #666;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    position: absolute;
+    right: 15px;
+    top: 15px;
+}
+
+.modal-close:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #ff3b30;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+/* Форма */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e5e5e7;
+    border-radius: 16px;
+    font-size: 17px;
+    color: #1d1d1f;
+    background: white;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    border-color: #8a68fa;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(138, 104, 250, 0.1);
+}
+
+.form-input::placeholder {
+    color: #8e8e93;
+    opacity: 0.7;
+}
+
+.form-hint {
+    font-size: 14px;
+    color: #666;
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+/* Поле стоимости */
+.price-input {
+    position: relative;
+}
+
+.price-input .currency {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 600;
+    color: #8a68fa;
+}
+
+/* Периодичность */
+.period-selector {
+    display: flex;
+    gap: 10px;
+    background: #f8f9ff;
+    border-radius: 16px;
+    padding: 5px;
+}
+
+.period-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.period-btn.active {
+    background: white;
+    color: #8a68fa;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Выбор даты */
+.date-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #f8f9ff;
+    border-radius: 16px;
+    padding: 5px;
+    margin-bottom: 8px;
+}
+
+.date-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: white;
+    border-radius: 12px;
+    font-size: 20px;
+    color: #8a68fa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.date-btn:hover {
+    transform: scale(1.1);
+    background: #8a68fa;
+    color: white;
+}
+
+.current-date {
+    flex: 1;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d1d1f;
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.current-date:hover {
+    border-color: #8a68fa;
+}
+
+/* Статус */
+.status-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.status-option {flex: 1;
+    padding: 18px;
+    border: 2px solid #e5e5e7;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.status-option.active {
+    border-color: #8a68fa;
+    background: rgba(138, 104, 250, 0.1);
+}
+
+.status-option span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d1d1f;
+}
+
+.status-option.active span {
+    color: #8a68fa;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e5e5e7;
+    transition: all 0.3s ease;
+}
+
+.status-option.active .status-dot {
+    background: #8a68fa;
+    box-shadow: 0 0 0 4px rgba(138, 104, 250, 0.2);
+}
+
+/* Футер модалки */
+.modal-footer {
+    padding: 20px 25px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 15px;
+}
+
+.modal-btn {
+    flex: 1;
+    padding: 20px;
+    border: none;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.modal-btn.cancel {
+    background: #f2f2f7;
+    color: #666;
+}
+
+.modal-btn.cancel:hover {
+    background: #e5e5ea;
+    transform: translateY(-2px);
+}
+
+.modal-btn.add {
+    background: linear-gradient(135deg, #8a68fa 0%, #6e8cfa 100%);
+    color: white;
+    box-shadow: 0 10px 25px rgba(138, 104, 250, 0.3);
+}
+
+.modal-btn.add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(138, 104, 250, 0.4);
+}
+
+.modal-btn.add:active {
+    transform: translateY(0);
+}
+
+/* Календарь */
+.date-picker-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.date-picker-container {
+    background: white;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease-out;
+}
+
+.date-picker-header {
+    padding: 25px 25px 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.date-picker-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin: 0;
+}
+
+.date-picker-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #666;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.date-picker-close:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #ff3b30;
+}
+
+.date-picker-body {
+    padding: 25px;
+}
+
+.date-input {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid #8a68fa;
+    border-radius: 16px;
+    font-size: 18px;
+    color: #1d1d1f;
+    background: white;
+    font-family: inherit;
+    text-align: center;
+}
+
+.date-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(138, 104, 250, 0.2);
+}
+
+.date-picker-footer {
+    padding: 20px 25px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.date-picker-btn {
+    padding: 18px 40px;
+    background: linear-gradient(135deg, #8a68fa 0%, #6e8cfa 100%);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.date-picker-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(138, 104, 250, 0.3);
+}
+
+/* Темная тема для модалки */
+@media (prefers-color-scheme: dark) {
+    .modal-container,
+    .date-picker-container {
+        background: #1c1c1e;
+    }
+    
+    .modal-title,
+    .date-picker-header h3 {
+        color: #ffffff;
+    }
+    
+    .form-label,
+    .current-date,
+    .status-option span {
+        color: #ffffff;
+    }
+    
+    .form-input {
+        background: #2c2c2e;
+        border-color: #3a3a3c;
+        color: #ffffff;
+    }
+    
+    .form-input::placeholder {
+        color: #8e8e93;
+    }
+    
+    .period-selector,
+    .date-selector {
+        background: #2c2c2e;
+    }
+    
+    .period-btn {
+        color: #8e8e93;
+    }
+    
+    .period-btn.active {
+        background: #3a3a3c;
+        color: #8a68fa;
+    }
+    
+    .status-option {
+        background: #2c2c2e;
+        border-color: #3a3a3c;
+    }
+    
+    .status-option.active {
+        background: rgba(138, 104, 250, 0.2);
+        border-color: #8a68fa;
+    }
+    
+    .modal-btn.cancel {
+        background: #2c2c2e;
+        color: #8e8e93;
+    }
+    
+    .modal-btn.cancel:hover {
+        background: #3a3a3c;
+    }
+    
+    .date-input {
+        background: #2c2c2e;
+        border-color: #8a68fa;
+        color: #ffffff;
+    }
+}
+
+
+/* Стили для списка подписок */
+.subscriptions-container {
+    display: none; /* По умолчанию скрыт */
+    margin: 20px 0;
+}
+
+.subscription-item {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.05),
+        0 1px 2px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: slideIn 0.3s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.subscription-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #8a68fa 0%, #6e8cfa 100%);
+}
+
+.subscription-item.active::before {
+    background: linear-gradient(180deg, #34c759 0%, #30d158 100%);
+}
+
+.subscription-item.inactive::before {
+    background: linear-gradient(180deg, #ff3b30 0%, #ff453a 100%);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.subscription-info {
+    flex: 1;
+    margin-left: 10px;
+}
+
+.subscription-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+.subscription-details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.subscription-price {
+    font-weight: 600;
+    color: #8a68fa;
+    background: rgba(138, 104, 250, 0.1);
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.subscription-period {
+    color: #888;
+}
+
+.subscription-next {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #666;
+}
+
+.subscription-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.subscription-edit,
+.subscription-delete {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.subscription-edit {
+    background: rgba(0, 122, 255, 0.1);
+    color: #007aff;
+}
+
+.subscription-delete {
+    background: rgba(255, 59, 48, 0.1);
+    color: #ff3b30;
+}
+
+.subscription-edit:hover {
+    background: rgba(0, 122, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.subscription-delete:hover {
+    background: rgba(255, 59, 48, 0.2);
+    transform: scale(1.1);
+}
+
+/* Статус подписки */
+.subscription-status {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+    display: inline-block;
+}
+
+.status-active {
+    background: rgba(52, 199, 89, 0.1);
+    color: #34c759;
+}
+
+.status-inactive {
+    background: rgba(255, 59, 48, 0.1);
+    color: #ff3b30;
+}
+
+/* Счетчик подписок */
+#subscriptionCount,
+#yearlyCost {
+    font-weight: 700;
+}
+
+/* Темная тема для списка подписок */
+@media (prefers-color-scheme: dark) {
+    .subscription-item {
+        background: #2c2c2e;
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .subscription-name {
+        color: #ffffff;
+    }
+    
+    .subscription-details {
+        color: #8e8e93;
+    }
+    
+    .subscription-price {
+        background: rgba(138, 104, 250, 0.2);
+        color: #8a68fa;
+    }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueBill - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Верхняя панель статуса -->
+    <div class="status-bar">
+        <div class="time"></div>
+        <div class="status-icons"></div>
+    </div>
+
+    <!-- Главный контейнер -->
+    <div class="app-container">
+        <!-- Шапка экрана -->
+        <header class="screen-header">
+            <div class="back-button" style="opacity: 0;">←</div>
+            <h1 class="screen-title">TrueBill</h1>
+            <div class="header-right">16 февраля</div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Блок расходов за месяц -->
+            <section class="expenses-section">
+                <div class="expenses-amount" id="monthlyExpenses">₽0</div>
+                <div class="expenses-label">РАСХОДЫ ЗА МЕСЯЦ</div>
+                <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const expensesEl = document.getElementById('monthlyExpenses');
+    if (!expensesEl) return;
+
+    const subscriptions = JSON.parse(localStorage.getItem('truebill_subscriptions')) || [];
+
+    let total = 0;
+
+    subscriptions.forEach(sub => {
+        if (sub.period === 'month') {
+            total += Number(sub.price);
+        } else if (sub.period === 'year') {
+            total += Number(sub.price) / 12;
+        }
+    });
+
+    expensesEl.textContent = `₽${Math.round(total)}`;
+});
+</script>
+
+                <!-- Прогресс-бар и сравнение -->
+                <div class="comparison-row">
+                    <div class="progress-indicator" id="progressIndicator">☑️</div>
+                    <span class="comparison-text" id="comparisonText">₽0 меньше, чем в прошлом месяца</span>
+                </div>
+                
+                <!-- Блок подписок -->
+                <div class="subscription-status" id="subscriptionStatus">
+                    <div class="risk-label" id="riskLabel">Нет активных подписок</div>
+                    <div class="subscription-alert" id="subscriptionAlert">Добавьте первую подписку</div>
+                </div>
+            </section>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const riskLabel = document.getElementById('riskLabel');
+    const alertLabel = document.getElementById('subscriptionAlert');
+    const statusBlock = document.getElementById('subscriptionStatus');
+
+    if (!riskLabel || !alertLabel || !statusBlock) return;
+
+    const subscriptions = JSON.parse(localStorage.getItem('truebill_subscriptions')) || [];
+    const active = subscriptions.filter(sub => sub.status === 'active');
+
+    if (active.length === 0) {
+        riskLabel.textContent = 'Нет активных подписок';
+        alertLabel.textContent = 'Добавьте первую подписку';
+        statusBlock.className = 'subscription-status empty';
+    } else {
+        riskLabel.textContent = 'Активные подписки';
+        alertLabel.textContent = `${active.length} ${getPlural(active.length)}`;
+        statusBlock.className = 'subscription-status good';
+    }
+});
+
+function getPlural(count) {
+    if (count % 10 === 1 && count % 100 !== 11) return 'активная подписка';
+    if ([2,3,4].includes(count % 10) && ![12,13,14].includes(count % 100)) {
+        return 'активные подписки';
+    }
+    return 'активных подписок';
+}
+</script>
+
+
+
+ 
+
+            <!-- Карточки балансов -->
+            <section class="balances-section">
+                <!-- Карточка Cash -->
+                 <div class="balance-card">
+                <div class="balance-header">
+                    <span class="balance-title">Cash</span>
+                    <span class="balance-chevron">›</span>
+                </div>
+                <div class="balance-amount">₽9,067</div>
+            </div>
+
+            <div class="balance-card">
+                <div class="balance-header">
+                    <span class="balance-title">Card Balance</span>
+                    <span class="balance-chevron">›</span>
+                </div>
+                <div class="balance-amount">₽2,443</div>
+            </div>
+
+            <div class="balance-card">
+                <div class="balance-header">
+                    <span class="balance-title">Net Cash</span>
+                    <span class="balance-chevron">›</span>
+                </div>
+                <div class="balance-amount">₽6,625</div>
+            </div>
+
+          
+
+<!-- Smart Savings -->
+<div class="balance-card savings">
+    <div class="balance-header">
+        <span class="balance-title">Smart Savings</span>
+        <span class="balance-chevron">›</span>
+    </div>
+    <a href="recurring.html#empty-subscriptions">
+        <button class="start-button">Start</button>
+    </a>
+</div>
+
+
+
+
+        </section>
+    </main>
+
+       <!-- Нижняя навигация -->
+    <nav class="bottom-nav">
+        <a class="nav-item active" href="index.html">
+            <div class="nav-icon">📊</div>
+            <span class="nav-label">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="recurring.html">
+            <div class="nav-icon">🔄</div>
+            <span class="nav-label">Recurring</span>
+        </a>
+
+        <a class="nav-item" href="reports.html">
+            <div class="nav-icon">📈</div>
+            <span class="nav-label">Reports</span>
+        </a>
+
+        <a class="nav-item" href="transactions.html">
+            <div class="nav-icon">📝</div>
+            <span class="nav-label">Transactions</span>
+        </a>
+    </nav>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

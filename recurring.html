@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueBill - Подписки</title>
+    <link rel="stylesheet" href="recurring.css">
+</head>
+<body>
+    <!-- Верхняя панель статуса -->
+    <div class="status-bar">
+        <div class="time">12:28</div>
+        <div class="status-icons">📶 🔋</div>
+    </div>
+
+    <!-- Главный контейнер -->
+    <div class="app-container">
+        <!-- Шапка экрана -->
+        <header class="screen-header">
+            <div class="back-button">←</div>
+            <h1 class="screen-title">Ваш список</h1>
+            <div class="header-placeholder"></div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content recurring">
+            <!-- Верхняя карточка со статистикой -->
+            <section class="subscription-summary">
+                <div class="summary-title">Ваш список</div>
+                <div class="summary-subtitle">
+                    <span class="subscription-count" id="subscriptionCount">О подписок</span>
+                    <span class="divider">•</span>
+                    <span class="subscription-cost" id="yearlyCost">PO/год</span>
+                </div>
+            </section>
+
+            <!-- Список подписок (появится при добавлении) -->
+            <section class="subscriptions-container" id="subscriptionsContainer"></section>
+
+            <!-- Карточка "Нет подписок" -->
+            <section class="empty-state-card" id="emptyStateCard">
+                <div class="empty-state-icon">📭</div>
+                <div class="empty-state-title">Нет подписок</div>
+                <button class="primary-add-button" id="addSubscriptionBtn">
+                    <span class="button-icon">+</span>
+                    <span class="button-text">Добавить подписку</span>
+                </button>
+            </section>
+
+            <!-- Раздел "СЧЕТА И УСЛУГИ" -->
+            <section class="accounts-section">
+                <div class="section-header">
+                    <h2 class="section-title">СЧЕТА И УСЛУГИ</h2>
+                    <div class="section-subtitle">Добавляйте подписки через кнопку внизу</div>
+                </div>
+                <div class="add-card">
+                    <button class="secondary-add-button" id="addSubscriptionBtn2">
+                        <span class="button-icon">+</span>
+                        <span class="button-text">Добавить подписку</span>
+                    </button>
+                </div>
+            </section>
+
+            <div class="scroll-space"></div>
+        </main>
+
+       
+ 
+
+
+
+
+    <!-- Модальное окно добавления подписки -->
+    <div class="modal-overlay" id="subscriptionModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Добавить подписку</h2>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- Название подписки -->
+                <div class="form-group">
+                    <label class="form-label">Название подписки</label>
+                    <input type="text" class="form-input" id="subscriptionName" placeholder="Например: Netflix, Spotify">
+                    <div class="form-hint">Например: Семейная подписка</div>
+                </div>
+                <!-- Стоимость -->
+                <div class="form-group">
+                    <label class="form-label">Введите стоимость</label>
+                    <div class="price-input">
+                        <input type="number" class="form-input price" id="subscriptionPrice" placeholder="0" min="0" step="0.01">
+                        <div class="currency">₽</div>
+                    </div>
+                </div>
+                <!-- Периодичность -->
+                <div class="form-group">
+                    <label class="form-label">Периодичность</label>
+                    <div class="period-selector">
+                        <button class="period-btn active" data-period="month">Месяц</button>
+                        <button class="period-btn" data-period="year">Год</button>
+                    </div>
+                </div>
+                <!-- Дата следующего платежа -->
+                <div class="form-group">
+                    <label class="form-label">Дата следующего платежа</label>
+                    <div class="date-selector">
+                        <button class="date-btn" id="prevDate">‹</button>
+                        <div class="current-date" id="currentDate">3 февр. 2026 г.</div>
+                        <button class="date-btn" id="nextDate">›</button>
+                    </div>
+                    <div class="form-hint">Нажмите для выбора даты</div>
+                </div>
+                <!-- Статус -->
+                <div class="form-group">
+                    <label class="form-label">Статус</label>
+                    <div class="status-toggle">
+                        <div class="status-option active" data-status="active">
+                            <div class="status-dot"></div>
+                            <span>Активна</span>
+                        </div>
+                        <div class="status-option" data-status="inactive">
+                            <div class="status-dot"></div>
+                            <span>Неактивна</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" id="cancelBtn">Отмена</button>
+                <button class="modal-btn add" id="addBtn">Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Календарь для выбора даты -->
+    <div class="date-picker-overlay" id="datePicker">
+        <div class="date-picker-container">
+            <div class="date-picker-header">
+                <h3>Выберите дату</h3>
+                <button class="date-picker-close">×</button>
+            </div>
+            <div class="date-picker-body">
+                <input type="date" id="dateInput" class="date-input">
+            </div>
+            <div class="date-picker-footer">
+                <button class="date-picker-btn" id="selectDate">Выбрать</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="modal.js"></script>
+    <script src="recurring.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- Нижняя навигация -->
+<nav class="bottom-nav">
+    <button class="nav-item" data-screen="index">
+        <div class="nav-icon">📊</div>
+        <span class="nav-label">Dashboard</span>
+    </button>
+
+    <button class="nav-item active" data-screen="recurring">
+        <div class="nav-icon">🔄</div>
+        <span class="nav-label">Recurring</span>
+    </button>
+
+    <button class="nav-item" data-screen="reports">
+        <div class="nav-icon">📈</div>
+        <span class="nav-label">Reports</span>
+    </button>
+
+    <button class="nav-item" data-screen="transactions">
+        <div class="nav-icon">📝</div>
+        <span class="nav-label">Transactions</span>
+    </button>
+</nav>
+
+<script src="recurring.js"></script>
+<script src="script.js"></script>
+
+
+
+

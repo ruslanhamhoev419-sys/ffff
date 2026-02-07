@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueBill - Отчеты</title>
+    <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+    <!-- Верхняя панель статуса -->
+    <div class="status-bar">
+        <div class="time">12:28</div>
+        <div class="status-icons">📶 🔋</div>
+    </div>
+
+    <!-- Главный контейнер -->
+    <div class="app-container">
+        <!-- Шапка экрана -->
+        <header class="screen-header">
+            <div class="back-button">←</div>
+            <h1 class="screen-title">Monthly</h1>
+            <div class="header-placeholder"></div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content reports">
+            <!-- Статистика Earned/Spent -->
+            <section class="stats-summary">
+                <div class="stat-pair">
+                    <div class="stat-item earned">
+                        <div class="stat-label">Earned</div>
+                        <div class="stat-value">—</div>
+                    </div>
+                    <div class="stat-item spent">
+                        <div class="stat-label">Spent</div>
+                        <div class="stat-value">—</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- График с месяцами -->
+            <section class="chart-section">
+                <div class="chart-container">
+                    <!-- Сетка графика -->
+                    <div class="chart-grid">
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                    </div>
+
+                    <!-- Столбцы графика -->
+                    <div class="chart-bars">
+                        <div class="chart-bar" style="height: 60%"></div>
+                        <div class="chart-bar" style="height: 40%"></div>
+                        <div class="chart-bar" style="height: 80%"></div>
+                        <div class="chart-bar" style="height: 30%"></div>
+                        <div class="chart-bar" style="height: 70%"></div>
+                        <div class="chart-bar" style="height: 50%"></div>
+                        <div class="chart-bar" style="height: 90%"></div>
+                        <div class="chart-bar" style="height: 20%"></div>
+                    </div>
+
+                    <!-- Подписи месяцев -->
+                    <div class="chart-months">
+                        <span class="month">Aor</span>
+                        <span class="month">Mod</span>
+                        <span class="month">May</span>
+                        <span class="month">Mac</span>
+                        <span class="month">Jul</span>
+                        <span class="month">Nag</span>
+                        <span class="month">Aog</span>
+                        <span class="month">Sep</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Детали заработка -->
+            <section class="earned-details">
+                <div class="detail-header">
+                    <h3 class="detail-title">Earned So Far</h3>
+                    <div class="payday-info">Next payday in 1 day</div>
+                </div>
+                <div class="earned-amount">₽2,509</div>
+            </section>
+
+            <!-- Карточки показателей -->
+            <section class="metrics-grid">
+                <!-- Bills Paid -->
+                <div class="metric-card">
+                    <div class="metric-label">Bills Paid</div>
+                    <div class="metric-value">₽0</div>
+                </div>
+
+                <!-- Current Spend -->
+                <div class="metric-card">
+                    <div class="metric-label">Current Spend</div>
+                    <div class="metric-value">₽0</div>
+                </div><!-- Left for Spending -->
+                <div class="metric-card highlight">
+                    <div class="metric-label">Left for Spending</div>
+                    <div class="metric-daily">₽56/day for 30 days</div>
+                    <div class="metric-value">₽1,672</div>
+                </div>
+            </section>
+
+            <!-- Раздел счетов -->
+            <section class="bills-section">
+                <div class="section-header">
+                    <h2 class="section-title">BILLS & UTILITIES</h2>
+                </div>
+                
+                <div class="empty-bills">
+                    <div class="empty-icon">📄</div>
+                    <div class="empty-text">Нет добавленных счетов</div>
+                </div>
+            </section>
+
+            <!-- Дополнительное пространство -->
+            <div class="scroll-space"></div>
+        </main>
+
+        
+
+
+
+<!-- Нижняя навигация -->
+<nav class="bottom-nav">
+    <button class="nav-item" data-screen="dashboard">
+        <div class="nav-icon">📊</div>
+        <span class="nav-label">Dashboard</span>
+    </button>
+
+    <button class="nav-item" data-screen="recurring">
+        <div class="nav-icon">🔄</div>
+        <span class="nav-label">Recurring</span>
+    </button>
+
+    <button class="nav-item active" data-screen="reports">
+        <div class="nav-icon">📈</div>
+        <span class="nav-label">Reports</span>
+    </button>
+
+    <button class="nav-item" data-screen="transactions">
+        <div class="nav-icon">📝</div>
+        <span class="nav-label">Transactions</span>
+    </button>
+</nav>
+
+<script src="reports.js"></script>
+
+
+<!-- Нижняя навигация -->
+<nav class="bottom-nav">
+    <button class="nav-item" data-screen="index">
+        <div class="nav-icon">📊</div>
+        <span class="nav-label">Dashboard</span>
+    </button>
+    
+    <button class="nav-item" data-screen="recurring">
+        <div class="nav-icon">🔄</div>
+        <span class="nav-label">Recurring</span>
+    </button>
+    
+    <button class="nav-item active" data-screen="reports">
+        <div class="nav-icon">📈</div>
+        <span class="nav-label">Reports</span>
+    </button>
+    
+    <button class="nav-item" data-screen="transactions">
+        <div class="nav-icon">📝</div>
+        <span class="nav-label">Transactions</span>
+    </button>
+</nav>

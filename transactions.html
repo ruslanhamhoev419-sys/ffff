@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueBill - Транзакции</title>
+    <link rel="stylesheet" href="transactions.css">
+</head>
+<body>
+    <!-- Верхняя панель статуса -->
+    <div class="status-bar">
+        <div class="time"></div>
+        <div class="status-icons"></div>
+    </div>
+
+    <!-- Главный контейнер -->
+    <div class="app-container">
+        <!-- Шапка экрана -->
+        <header class="screen-header">
+            <div class="back-button">←</div>
+            <h1 class="screen-title">Transactions</h1>
+            <div class="header-placeholder"></div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content transactions">
+            <!-- Состояние пустого списка транзакций -->
+            <section class="transactions-empty">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <div class="empty-title">Список транзакций пуст</div>
+                </div>
+            </section>
+
+            <!-- Первый раздел настроек -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2 class="section-title">Транзакции</h2>
+                </div>
+                
+                <div class="settings-list">
+                    <!-- Валюта -->
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Валюта</div>
+                            <div class="setting-value">РУБРИКА</div>
+                        </div>
+                        <div class="setting-chevron">›</div>
+                    </div>
+                    
+                    <!-- Язык -->
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Язык</div>
+                            <div class="setting-value">Русский</div>
+                        </div>
+                        <div class="setting-chevron">›</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел Bills & Utilities -->
+            <section class="bills-section">
+                <div class="section-header">
+                    <h2 class="section-title">Bills & Utilities</h2>
+                </div>
+                
+                <div class="bills-empty">
+                    <div class="empty-icon">💸</div>
+                    <div class="empty-text">Нет добавленных счетов</div>
+                </div>
+            </section>
+
+            <!-- Второй раздел настроек (дубликат) -->
+            <section class="settings-section duplicate">
+                <div class="section-header">
+                    <h2 class="section-title">Настройки</h2>
+                </div>
+                
+                <div class="settings-list">
+                    <!-- Валюта -->
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Валюта</div>
+                            <div class="setting-value">РУБРИКА</div>
+                        </div>
+                        <div class="setting-chevron">›</div>
+                    </div>
+                    
+                    <!-- Язык -->
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Язык</div>
+                            <div class="setting-value">Русский</div>
+                        </div>
+                        <div class="setting-chevron">›</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Дополнительное пространство -->
+            <div class="scroll-space"></div>
+        </main>
+
+        
+
+
+<!-- Нижняя навигация -->
+<nav class="bottom-nav">
+    <a class="nav-item" href="index.html">
+        <div class="nav-icon">📊</div>
+        <span class="nav-label">Dashboard</span>
+    </a>
+
+    <a class="nav-item" href="recurring.html">
+        <div class="nav-icon">🔄</div>
+        <span class="nav-label">Recurring</span>
+    </a>
+
+    <a class="nav-item" href="reports.html">
+        <div class="nav-icon">📈</div>
+        <span class="nav-label">Reports</span>
+    </a>
+
+    <a class="nav-item active" href="transactions.html">
+        <div class="nav-icon">📝</div>
+        <span class="nav-label">Transactions</span>
+    </a>
+</nav>
